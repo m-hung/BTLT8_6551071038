@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Slideshow Ảnh</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      background-color: #f5f5f5;
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .slider-container {
+      width: 900px;
+      margin: auto;
+      overflow: hidden;
+      position: relative;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      background: white;
+      padding: 10px;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      min-width: 180px; 
+      margin: 0 5px;
+    }
+
+    .slide img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 45%;
+      transform: translateY(-50%);
+      background-color: #ffa500;
+      color: white;
+      font-size: 30px;
+      padding: 5px 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.3s;
+    }
+
+    .arrow:hover {
+      background-color: #ff7f00;
+    }
+
+    .arrow-left {
+      left: 5px;
+    }
+
+    .arrow-right {
+      right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🌸 Slideshow Ảnh Hoa 🌸</h2>
+
+  <div class="slider-container">
+    <button class="arrow arrow-left">&#10094;</button>
+    <div class="slider">
+      <div class="slide"><img src="https://picsum.photos/id/1011/300/200" alt="1"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1012/300/200" alt="2"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1013/300/200" alt="3"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1014/300/200" alt="4"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1015/300/200" alt="5"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1016/300/200" alt="6"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1018/300/200" alt="7"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1020/300/200" alt="8"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1021/300/200" alt="9"></div>
+      <div class="slide"><img src="https://picsum.photos/id/1022/300/200" alt="10"></div>
+    </div>
+    <button class="arrow arrow-right">&#10095;</button>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      let currentPosition = 0;
+      const slideWidth = 190; 
+      const totalSlides = $(".slide").length;
+      const visibleSlides = 5;
+      const maxPosition = totalSlides - visibleSlides;
+
+      $(".arrow-right").click(function () {
+        if (currentPosition < maxPosition) {
+          currentPosition++;
+          $(".slider").css("transform", `translateX(-${currentPosition * slideWidth}px)`);
+        }
+      });
+
+      $(".arrow-left").click(function () {
+        if (currentPosition > 0) {
+          currentPosition--;
+          $(".slider").css("transform", `translateX(-${currentPosition * slideWidth}px)`);
+        }
+      });
+
+      setInterval(function () {
+        if (currentPosition < maxPosition) {
+          currentPosition++;
+        } else {
+          currentPosition = 0;
+        }
+        $(".slider").css("transform", `translateX(-${currentPosition * slideWidth}px)`);
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
